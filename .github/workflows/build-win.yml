@@ -5,6 +5,8 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -12,7 +14,7 @@ jobs:
           node-version: 24
       - run: npm install
       - run: npm run build:renderer
-      - run: npx electron-builder --win --config electron-builder.unsigned-win.json
+      - run: npx electron-builder --win --config electron-builder.unsigned-win.json --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: openwhispr-windows
